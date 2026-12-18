@@ -9,7 +9,7 @@ import {
 
 export function SiteFooter() {
   return (
-    <footer className="mt-auto border-t border-border bg-surface pt-6 pb-24 text-xs text-muted sm:pb-10">
+    <footer className="mt-auto border-t border-border bg-surface pt-6 pb-24 text-xs text-muted">
       <div className="container mx-auto flex flex-col gap-4 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
         <div className="space-y-1.5">
           <p className="font-heading text-sm font-semibold text-text">

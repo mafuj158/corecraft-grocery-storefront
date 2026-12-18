@@ -2,12 +2,14 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { FiClock, FiShield, FiTruck, FiZap } from "react-icons/fi";
+import { CartBar } from "@/components/cart-bar";
 import {
   GroceryCategoryKey,
   ProductFilters,
   ProductSortOption,
 } from "@/components/product-filters";
 import { ProductGrid } from "@/components/product-grid";
+import { useCartStore } from "@/features/cart/cart-store";
 import { useProductsQuery } from "@/features/products/use-products-query";
 import {
   DELIVERY_FEE_BDT,
@@ -54,6 +56,21 @@ export function ProductCatalog() {
 
   const { data, isLoading, isFetching, isError, error, refetch } =
     useProductsQuery();
+
+  const cartItems = useCartStore((state) => state.items);
+  const hasHydrated = useCartStore((state) => state.hasHydrated);
+  const addItem = useCartStore((state) => state.addItem);
+  const incrementItem = useCartStore((state) => state.incrementItem);
+  const decrementItem = useCartStore((state) => state.decrementItem);
+
+  const quantityByProductId = useMemo(() => {
+    if (!hasHydrated) return {} as Record<number, number>;
+    const map: Record<number, number> = {};
+    for (const item of cartItems) {
+      map[item.productId] = item.quantity;
+    }
+    return map;
+  }, [cartItems, hasHydrated]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -157,7 +174,13 @@ export function ProductCatalog() {
         onRetry={() => void refetch()}
         hasActiveFilters={hasActiveFilters}
         onResetFilters={handleResetFilters}
+        getQuantity={(productId) => quantityByProductId[productId] ?? 0}
+        onAdd={addItem}
+        onIncrement={(product) => incrementItem(product.id)}
+        onDecrement={(product) => decrementItem(product.id)}
       />
+
+      <CartBar />
     </div>
   );
 }

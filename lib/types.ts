@@ -20,6 +20,15 @@ export interface Product {
   brand?: string;
 }
 
+export interface CartItem {
+  productId: number;
+  title: string;
+  priceBdt: number;
+  thumbnail: string;
+  stock: number;
+  quantity: number;
+}
+
 export interface AuthUser {
   id: number;
   username: string;
