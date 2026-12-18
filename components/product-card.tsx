@@ -93,11 +93,15 @@ export function ProductCard({
 
             <button
               type="button"
-              disabled={isAtMaxStock}
               onClick={() => onIncrement?.(product)}
+              aria-disabled={isAtMaxStock}
               aria-label={`Increase quantity of ${product.title}`}
               title={isAtMaxStock ? `Max stock (${product.stock}) reached` : undefined}
-              className="flex h-8 w-8 items-center justify-center rounded text-text transition-colors hover:bg-surface hover:text-primary disabled:cursor-not-allowed disabled:opacity-40"
+              className={`flex h-8 w-8 items-center justify-center rounded text-text transition-colors ${
+                isAtMaxStock
+                  ? "cursor-not-allowed opacity-40"
+                  : "hover:bg-surface hover:text-primary"
+              }`}
             >
               <FiPlus className="h-4 w-4" aria-hidden="true" />
             </button>

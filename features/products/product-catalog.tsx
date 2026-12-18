@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import toast from "react-hot-toast";
 import { FiClock, FiShield, FiTruck, FiZap } from "react-icons/fi";
 import { CartBar } from "@/components/cart-bar";
 import {
@@ -116,6 +117,35 @@ export function ProductCatalog() {
     setSortBy("featured");
   }
 
+  function handleAdd(product: Product) {
+    const quantity = quantityByProductId[product.id] ?? 0;
+    if (product.stock <= 0 || quantity >= product.stock) {
+      toast.error(`${product.title} is out of stock.`);
+      return;
+    }
+
+    addItem(product);
+    toast.success(`${product.title} added to your cart.`);
+  }
+
+  function handleIncrement(product: Product) {
+    const quantity = quantityByProductId[product.id] ?? 0;
+    if (quantity >= product.stock) {
+      toast.error(`Only ${product.stock} ${product.title} available.`);
+      return;
+    }
+
+    incrementItem(product.id);
+  }
+
+  function handleDecrement(product: Product) {
+    const quantity = quantityByProductId[product.id] ?? 0;
+    decrementItem(product.id);
+    if (quantity === 1) {
+      toast.success(`${product.title} removed from your cart.`);
+    }
+  }
+
   return (
     <div className="container mx-auto space-y-5 px-4 py-5 sm:px-6">
       {/* Compact Value Strip (text-only for fast 3G LCP) */}
@@ -175,9 +205,9 @@ export function ProductCatalog() {
         hasActiveFilters={hasActiveFilters}
         onResetFilters={handleResetFilters}
         getQuantity={(productId) => quantityByProductId[productId] ?? 0}
-        onAdd={addItem}
-        onIncrement={(product) => incrementItem(product.id)}
-        onDecrement={(product) => decrementItem(product.id)}
+        onAdd={handleAdd}
+        onIncrement={handleIncrement}
+        onDecrement={handleDecrement}
       />
 
       <CartBar />
