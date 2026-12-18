@@ -55,7 +55,7 @@ export function ProductGrid({
         <button
           type="button"
           onClick={onRetry}
-          className="mt-5 inline-flex min-h-[40px] items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-semibold text-on-primary transition-colors hover:bg-primary-hover"
+          className="mt-5 inline-flex min-h-10 items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-semibold text-on-primary transition-colors hover:bg-primary-hover"
         >
           <FiRefreshCw className="h-4 w-4" aria-hidden="true" />
           <span>Retry</span>
@@ -80,7 +80,7 @@ export function ProductGrid({
           <button
             type="button"
             onClick={onResetFilters}
-            className="mt-5 inline-flex min-h-[40px] items-center rounded-md bg-primary px-4 py-2 text-sm font-semibold text-on-primary transition-colors hover:bg-primary-hover"
+            className="mt-5 inline-flex min-h-10 items-center rounded-md bg-primary px-4 py-2 text-sm font-semibold text-on-primary transition-colors hover:bg-primary-hover"
           >
             Reset filters
           </button>
