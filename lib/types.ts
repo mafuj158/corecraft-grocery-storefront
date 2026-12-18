@@ -56,6 +56,14 @@ export interface CouponDefinition {
   active: boolean;
 }
 
+export interface CouponValidationResponse {
+  valid: boolean;
+  code: string;
+  discount: number;
+  freeDelivery: boolean;
+  reason: string | null;
+}
+
 export interface DeliverySlot {
   id: string;
   date: string;

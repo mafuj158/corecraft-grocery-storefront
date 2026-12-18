@@ -13,6 +13,7 @@ import {
   useCartStore,
 } from "@/features/cart/cart-store";
 import { CartItemsSection } from "@/features/checkout/cart-items-section";
+import { CouponSection } from "@/features/checkout/coupon-section";
 import { DeliveryAddressSection } from "@/features/checkout/delivery-address-section";
 import { DeliverySlotSection } from "@/features/checkout/delivery-slot-section";
 import { OrderSummary } from "@/features/checkout/order-summary";
@@ -196,6 +197,7 @@ export function CheckoutPage() {
             onDecrement={handleDecrement}
             onRemove={handleRemove}
           />
+          <CouponSection subtotalBdt={totals.subtotalBdt} />
           <DeliveryAddressSection
             details={savedDelivery}
             onChange={setSavedDelivery}
