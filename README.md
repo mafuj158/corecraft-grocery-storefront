@@ -33,7 +33,17 @@ Coupons: `WELCOME10`, `FLAT100`, `FREESHIP`
 
 ## Screenshots
 
-To add: Home, Checkout and My Orders.
+### Home
+![Home page](./public/screenshot/home.png)
+
+### Checkout
+![Checkout page](./public/screenshot/checkout.png)
+
+### Login
+![Login page](./public/screenshot/login.png)
+
+### My Orders
+![My Orders page](./public/screenshot/orders.png)
 
 ## What I'd improve with more time
 
