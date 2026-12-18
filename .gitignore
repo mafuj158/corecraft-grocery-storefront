@@ -42,3 +42,6 @@ next-env.d.ts
 
 # local planning notes
 plan.md
+
+# local runtime db snapshot
+data/db.json
