@@ -8,6 +8,7 @@ import { Product } from "@/lib/types";
 interface ProductGridProps {
   products: Product[];
   isLoading: boolean;
+  isFetching: boolean;
   isError: boolean;
   errorMessage?: string;
   onRetry: () => void;
@@ -22,6 +23,7 @@ interface ProductGridProps {
 export function ProductGrid({
   products,
   isLoading,
+  isFetching,
   isError,
   errorMessage,
   onRetry,
@@ -55,10 +57,14 @@ export function ProductGrid({
         <button
           type="button"
           onClick={onRetry}
-          className="mt-5 inline-flex min-h-10 items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-semibold text-on-primary transition-colors hover:bg-primary-hover"
+          disabled={isFetching}
+          className="mt-5 inline-flex min-h-10 items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-semibold text-on-primary transition-colors hover:bg-primary-hover disabled:cursor-wait disabled:opacity-60"
         >
-          <FiRefreshCw className="h-4 w-4" aria-hidden="true" />
-          <span>Retry</span>
+          <FiRefreshCw
+            className={`h-4 w-4 ${isFetching ? "animate-spin" : ""}`}
+            aria-hidden="true"
+          />
+          <span>{isFetching ? "Retrying..." : "Retry"}</span>
         </button>
       </div>
     );
@@ -91,11 +97,12 @@ export function ProductGrid({
 
   return (
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
-      {products.map((product) => (
+      {products.map((product, index) => (
         <ProductCard
           key={product.id}
           product={product}
           quantity={getQuantity ? getQuantity(product.id) : 0}
+          isAboveFold={index === 0}
           onAdd={onAdd}
           onIncrement={onIncrement}
           onDecrement={onDecrement}

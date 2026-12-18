@@ -10,6 +10,7 @@ import {
   FiArrowRight,
   FiLock,
   FiLogOut,
+  FiRefreshCw,
   FiUser,
   FiZap,
 } from "react-icons/fi";
@@ -52,6 +53,7 @@ export function LoginForm() {
   const [password, setPassword] = useState("emilyspass");
 
   const loginMutation = useMutation({
+    networkMode: "always",
     mutationFn: ({ user, pass }: { user: string; pass: string }) =>
       loginWithDummyJson(user, pass),
     onSuccess: (nextSession) => {
@@ -151,8 +153,27 @@ export function LoginForm() {
           role="alert"
           className="mb-4 flex items-start gap-2 rounded-md border border-error/40 bg-error/10 p-3 text-xs text-error"
         >
-          <FiAlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-          <span>{getLoginErrorMessage(loginMutation.error)}</span>
+          <FiAlertCircle
+            className="mt-0.5 h-4 w-4 shrink-0"
+            aria-hidden="true"
+          />
+          <div className="flex-1">
+            <p>{getLoginErrorMessage(loginMutation.error)}</p>
+            <button
+              type="button"
+              onClick={() =>
+                loginMutation.mutate({ user: username, pass: password })
+              }
+              disabled={loginMutation.isPending}
+              className="mt-2 inline-flex items-center gap-1.5 font-semibold underline disabled:opacity-60"
+            >
+              <FiRefreshCw
+                className={loginMutation.isPending ? "animate-spin" : ""}
+                aria-hidden="true"
+              />
+              Retry sign in
+            </button>
+          </div>
         </div>
       )}
 

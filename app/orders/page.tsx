@@ -1,6 +1,5 @@
+import { OrdersPage } from "@/features/orders/orders-page";
 
-const OrdersPage = () => {
-  return <div>OrdersPage</div>;
-};
-
-export default OrdersPage;
+export default function OrdersRoute() {
+  return <OrdersPage />;
+}

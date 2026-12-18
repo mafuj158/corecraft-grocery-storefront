@@ -40,7 +40,7 @@ export function OfflineBanner() {
       <div className="container mx-auto flex items-center justify-center gap-2 text-center font-medium">
         <FiWifiOff className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
         <span>
-          You appear offline — cached products and your saved cart remain available.
+          You appear offline — your cart stays saved; checkout needs a connection.
         </span>
       </div>
     </div>

@@ -4,7 +4,7 @@ import { KeyboardEvent, useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import axios from "axios";
 import toast from "react-hot-toast";
-import { FiTag, FiX } from "react-icons/fi";
+import { FiRefreshCw, FiTag, FiX } from "react-icons/fi";
 import { useCartStore } from "@/features/cart/cart-store";
 import { formatBdt } from "@/lib/rules";
 import { CouponValidationResponse } from "@/lib/types";
@@ -47,6 +47,7 @@ export function CouponSection({ subtotalBdt }: CouponSectionProps) {
   const [codeInput, setCodeInput] = useState(couponCode ?? "");
 
   const mutation = useMutation({
+    networkMode: "always",
     mutationFn: async ({ code, subtotal }: ValidateCouponInput) => {
       const { data } = await axios.post<CouponValidationResponse>(
         "/api/coupons/validate",
@@ -75,10 +76,10 @@ export function CouponSection({ subtotalBdt }: CouponSectionProps) {
           : `${result.code} applied. You save ${formatBdt(result.discount)}.`
       );
     },
-    onError: (error: unknown) => toast.error(getCouponRequestError(error)),
   });
 
   function applyCoupon() {
+    if (mutation.isPending) return;
     if (!codeInput.trim()) {
       toast.error("Enter a coupon code first.");
       return;
@@ -104,7 +105,10 @@ export function CouponSection({ subtotalBdt }: CouponSectionProps) {
         <input
           type="text"
           value={codeInput}
-          onChange={(event) => setCodeInput(event.target.value)}
+          onChange={(event) => {
+            mutation.reset();
+            setCodeInput(event.target.value);
+          }}
           onKeyDown={handleInputKeyDown}
           placeholder="Enter coupon code"
           aria-label="Coupon code"
@@ -120,6 +124,29 @@ export function CouponSection({ subtotalBdt }: CouponSectionProps) {
           {mutation.isPending ? "Checking..." : "Apply"}
         </button>
       </div>
+
+      {mutation.isError && (
+        <div
+          role="alert"
+          className="mt-3 flex items-start justify-between gap-3 rounded-md border border-error/30 bg-error/10 p-3 text-xs text-error"
+        >
+          <span>{getCouponRequestError(mutation.error)}</span>
+          <button
+            type="button"
+            onClick={() =>
+              mutation.mutate({ code: codeInput, subtotal: subtotalBdt })
+            }
+            disabled={mutation.isPending}
+            className="inline-flex shrink-0 items-center gap-1 font-semibold underline disabled:opacity-60"
+          >
+            <FiRefreshCw
+              className={mutation.isPending ? "animate-spin" : ""}
+              aria-hidden="true"
+            />
+            Retry
+          </button>
+        </div>
+      )}
 
       {couponCode && (
         <div className="mt-3 flex items-center justify-between gap-3 rounded-md border border-primary/30 bg-primary/10 px-3 py-2 text-xs">

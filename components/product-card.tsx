@@ -8,6 +8,7 @@ import { Product } from "@/lib/types";
 interface ProductCardProps {
   product: Product;
   quantity?: number;
+  isAboveFold?: boolean;
   onAdd?: (product: Product) => void;
   onIncrement?: (product: Product) => void;
   onDecrement?: (product: Product) => void;
@@ -16,6 +17,7 @@ interface ProductCardProps {
 export function ProductCard({
   product,
   quantity = 0,
+  isAboveFold = false,
   onAdd,
   onIncrement,
   onDecrement,
@@ -33,7 +35,7 @@ export function ProductCard({
             src={product.thumbnail}
             alt={product.title}
             fill
-            loading="lazy"
+            loading={isAboveFold ? "eager" : "lazy"}
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
             className="object-contain p-2 transition-transform duration-200 group-hover:scale-[1.03]"
           />

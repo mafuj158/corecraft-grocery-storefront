@@ -1,6 +1,6 @@
 "use client";
 
-import { FiMapPin, FiTruck } from "react-icons/fi";
+import { FiLoader, FiMapPin, FiTruck } from "react-icons/fi";
 import { PricingSummary } from "@/lib/pricing";
 import {
   DELIVERY_FEE_BDT,
@@ -12,13 +12,15 @@ import {
 interface OrderSummaryProps {
   totals: PricingSummary;
   canContinue: boolean;
-  message: string;
+  isSubmitting: boolean;
+  errorMessage: string | null;
 }
 
 export function OrderSummary({
   totals,
   canContinue,
-  message,
+  isSubmitting,
+  errorMessage,
 }: OrderSummaryProps) {
   return (
     <aside className="rounded-lg border border-border bg-surface p-4 sm:p-5 lg:sticky lg:top-24">
@@ -75,24 +77,33 @@ export function OrderSummary({
         </div>
       </div>
 
-      {message && (
+      {errorMessage && (
         <p
-          role="status"
-          className="mt-4 rounded-md border border-primary/30 bg-primary/10 p-3 text-xs text-primary"
+          role="alert"
+          className="mt-4 rounded-md border border-error/30 bg-error/10 p-3 text-xs text-error"
         >
-          {message}
+          {errorMessage}
         </p>
       )}
 
       <button
         type="submit"
-        disabled={!canContinue}
+        disabled={!canContinue || isSubmitting}
         className="mt-5 flex min-h-12 w-full items-center justify-center gap-2 rounded-md bg-primary px-4 text-sm font-bold text-on-primary transition-colors hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-45"
       >
-        Continue to place order
+        {isSubmitting ? (
+          <>
+            <FiLoader className="animate-spin" aria-hidden="true" />
+            Placing order...
+          </>
+        ) : errorMessage ? (
+          "Retry order"
+        ) : (
+          "Place order"
+        )}
       </button>
       <p className="mt-2 text-center text-[10px] leading-relaxed text-muted">
-        Order confirmation will be enabled with the orders API.
+        Product prices and stock are checked again before the order is placed.
       </p>
       <div className="mt-4 flex items-center justify-center gap-1.5 border-t border-border pt-4 text-[11px] text-muted">
         <FiMapPin className="text-primary" aria-hidden="true" />

@@ -8,7 +8,12 @@ const DB_FILE_PATH = path.join(process.cwd(), "data", "db.json");
 declare global {
   var __dhakaFreshDb: DbState | undefined;
   var __dhakaFreshDbLoaded: boolean | undefined;
+  var __dhakaFreshDbWriteLock: Promise<void> | undefined;
 }
+
+export type SaveOrderResult =
+  | { status: "saved" | "existing"; order: OrderRecord }
+  | { status: "slot-full" };
 
 async function ensureDbLoaded(): Promise<DbState> {
   if (globalThis.__dhakaFreshDb && globalThis.__dhakaFreshDbLoaded) {
@@ -36,6 +41,21 @@ async function ensureDbLoaded(): Promise<DbState> {
 
   globalThis.__dhakaFreshDbLoaded = true;
   return globalThis.__dhakaFreshDb;
+}
+
+async function withOrderWriteLock<T>(work: () => Promise<T>): Promise<T> {
+  const previous = globalThis.__dhakaFreshDbWriteLock ?? Promise.resolve();
+  let release!: () => void;
+  globalThis.__dhakaFreshDbWriteLock = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+
+  await previous;
+  try {
+    return await work();
+  } finally {
+    release();
+  }
 }
 
 async function persistDbToDisk(state: DbState): Promise<void> {
@@ -79,15 +99,34 @@ export async function getSlotBookedCount(slotId: string): Promise<number> {
   return db.slotBookings[slotId] ?? 0;
 }
 
-export async function saveNewOrder(order: OrderRecord): Promise<OrderRecord> {
-  const db = await ensureDbLoaded();
-  db.orders.unshift(order);
-  db.slotBookings[order.slotId] = (db.slotBookings[order.slotId] ?? 0) + 1;
-  if (order.idempotencyKey) {
+export async function saveOrderOnce(
+  order: OrderRecord,
+  slotCapacity: number
+): Promise<SaveOrderResult> {
+  return withOrderWriteLock(async () => {
+    const db = await ensureDbLoaded();
+    const existingId = db.idempotencyIndex[order.idempotencyKey];
+    if (existingId) {
+      const existingOrder = db.orders.find(
+        (candidate) => candidate.id === existingId
+      );
+      if (existingOrder) {
+        return { status: "existing", order: existingOrder };
+      }
+    }
+
+    const booked = db.slotBookings[order.slotId] ?? 0;
+    if (booked >= slotCapacity) {
+      return { status: "slot-full" };
+    }
+
+    db.orders.unshift(order);
+    db.slotBookings[order.slotId] = booked + 1;
     db.idempotencyIndex[order.idempotencyKey] = order.id;
-  }
-  await persistDbToDisk(db);
-  return order;
+    await persistDbToDisk(db);
+
+    return { status: "saved", order };
+  });
 }
 
 export async function seedSlotBookingsIfEmpty(

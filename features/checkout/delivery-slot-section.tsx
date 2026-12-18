@@ -1,11 +1,17 @@
 "use client";
 
-import { FiAlertCircle, FiCheck, FiClock } from "react-icons/fi";
+import {
+  FiAlertCircle,
+  FiCheck,
+  FiClock,
+  FiRefreshCw,
+} from "react-icons/fi";
 import { DeliverySlot } from "@/lib/types";
 
 interface DeliverySlotSectionProps {
   slots: DeliverySlot[] | undefined;
   isLoading: boolean;
+  isFetching: boolean;
   isError: boolean;
   selectedSlotId: string;
   onSelect: (slotId: string) => void;
@@ -15,6 +21,7 @@ interface DeliverySlotSectionProps {
 export function DeliverySlotSection({
   slots,
   isLoading,
+  isFetching,
   isError,
   selectedSlotId,
   onSelect,
@@ -52,8 +59,13 @@ export function DeliverySlotSection({
           <button
             type="button"
             onClick={onRetry}
-            className="shrink-0 font-semibold underline"
+            disabled={isFetching}
+            className="inline-flex shrink-0 items-center gap-1 font-semibold underline disabled:opacity-60"
           >
+            <FiRefreshCw
+              className={isFetching ? "animate-spin" : ""}
+              aria-hidden="true"
+            />
             Retry
           </button>
         </div>

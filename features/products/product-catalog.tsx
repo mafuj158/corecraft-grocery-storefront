@@ -163,7 +163,7 @@ export function ProductCatalog() {
 
           {data?.fromCache && (
             <span className="self-start rounded-md border border-highlight/40 bg-highlight/10 px-3 py-1 text-xs font-medium text-highlight sm:self-center">
-              Showing cached catalog (offline)
+              Showing saved catalog; prices and stock may be outdated.
             </span>
           )}
         </div>
@@ -199,6 +199,7 @@ export function ProductCatalog() {
       <ProductGrid
         products={filteredProducts}
         isLoading={isLoading}
+        isFetching={isFetching}
         isError={isError}
         errorMessage={error?.message}
         onRetry={() => void refetch()}

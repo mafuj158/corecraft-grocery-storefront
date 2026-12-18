@@ -1,6 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
+import axios from "axios";
 import { fetchGroceryProducts } from "@/lib/dummyjson";
 import { Product } from "@/lib/types";
 
@@ -45,6 +46,26 @@ function writeCachedCatalog(products: Product[]): void {
   }
 }
 
+function getCatalogError(error: unknown): Error {
+  if (axios.isAxiosError(error)) {
+    if (error.code === "ECONNABORTED") {
+      return new Error(
+        "The grocery catalog request timed out. Check your connection and retry."
+      );
+    }
+    if (!error.response) {
+      return new Error(
+        "Could not reach the grocery catalog. Check your connection and retry."
+      );
+    }
+    return new Error("The grocery catalog is temporarily unavailable. Please retry.");
+  }
+
+  return error instanceof Error
+    ? error
+    : new Error("Failed to load groceries. Please retry.");
+}
+
 export function useProductsQuery() {
   return useQuery<GroceryCatalogResult, Error>({
     queryKey: ["groceries"],
@@ -58,20 +79,20 @@ export function useProductsQuery() {
           cachedAt: Date.now(),
         };
       } catch (err) {
-        if (typeof navigator !== "undefined" && !navigator.onLine) {
-          const cached = readCachedCatalog();
-          if (cached) {
-            return {
-              products: cached.products,
-              fromCache: true,
-              cachedAt: cached.cachedAt,
-            };
-          }
+        const cached = readCachedCatalog();
+        if (cached) {
+          return {
+            products: cached.products,
+            fromCache: true,
+            cachedAt: cached.cachedAt,
+          };
         }
-        throw err instanceof Error
-          ? err
-          : new Error("Failed to fetch groceries from DummyJSON.");
+        throw getCatalogError(err);
       }
     },
+    networkMode: "always",
+    retry: 1,
+    staleTime: (query) =>
+      query.state.data?.fromCache ? 0 : 5 * 60 * 1000,
   });
 }
