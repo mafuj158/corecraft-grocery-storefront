@@ -33,7 +33,7 @@ export function SiteHeader({ userName = null }: SiteHeaderProps) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-surface/95 backdrop-blur-md">
-      <div className="container flex h-18 items-center justify-between gap-2 px-3 sm:px-6">
+      <div className="container mx-auto flex h-16 items-center justify-between gap-2 px-4 sm:px-6">
         <Link
           href="/"
           className="flex min-w-0 items-center gap-2.5 rounded-md py-1"

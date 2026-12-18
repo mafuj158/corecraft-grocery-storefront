@@ -32,10 +32,10 @@ export function CartBar() {
   const totals = selectCartTotals(items, couponCode);
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-surface/95 backdrop-blur-md">
+    <div className="sticky bottom-3 z-30 mt-6 overflow-hidden rounded-lg border border-primary/40 bg-raised/95 shadow-2xl backdrop-blur-md">
       {couponNotice && (
-        <div className="border-b border-highlight/30 bg-highlight/15 px-4 py-1.5 text-xs text-highlight">
-          <div className="container mx-auto flex items-center justify-between gap-2">
+        <div className="border-b border-highlight/30 bg-highlight/15 px-3.5 py-2 text-xs text-highlight sm:px-4">
+          <div className="flex items-center justify-between gap-2">
             <span className="inline-flex items-center gap-1.5 font-medium">
               <FiAlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               {couponNotice}
@@ -53,10 +53,10 @@ export function CartBar() {
       )}
 
       {totalCount > 0 && (
-        <div className="container mx-auto flex items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
+        <div className="flex items-center justify-between gap-3 px-3.5 py-2.5 sm:px-4">
           <div className="min-w-0 flex-1">
-            <div className="flex items-center gap-2">
-              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-raised text-primary">
+            <div className="flex items-center gap-2.5">
+              <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-surface text-primary border border-border">
                 <FiShoppingBag className="h-4 w-4" aria-hidden="true" />
               </span>
               <div className="min-w-0">
