@@ -4,6 +4,8 @@ import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { AuthSession } from "@/lib/types";
 
+export const AUTH_COOKIE_NAME = "dhakafresh_token";
+
 export interface SavedDeliveryDetails {
   phone: string;
   area: string;
@@ -26,6 +28,18 @@ const DEFAULT_SAVED_DELIVERY: SavedDeliveryDetails = {
   address: "House 18, Road 9/A, Dhanmondi, Dhaka",
 };
 
+function setAuthCookie(token: string): void {
+  if (typeof document === "undefined") return;
+  document.cookie = `${AUTH_COOKIE_NAME}=${encodeURIComponent(
+    token
+  )}; Path=/; Max-Age=7200; SameSite=Lax`;
+}
+
+function clearAuthCookie(): void {
+  if (typeof document === "undefined") return;
+  document.cookie = `${AUTH_COOKIE_NAME}=; Path=/; Max-Age=0; SameSite=Lax`;
+}
+
 export const useAuthStore = create<AuthState>()(
   persist(
     (set, get) => ({
@@ -35,9 +49,15 @@ export const useAuthStore = create<AuthState>()(
 
       setHasHydrated: (hydrated) => set({ hasHydrated: hydrated }),
 
-      setSession: (session) => set({ session }),
+      setSession: (session) => {
+        setAuthCookie(session.accessToken);
+        set({ session });
+      },
 
-      logout: () => set({ session: null }),
+      logout: () => {
+        clearAuthCookie();
+        set({ session: null });
+      },
 
       setSavedDelivery: (patch) =>
         set({
@@ -55,6 +75,9 @@ export const useAuthStore = create<AuthState>()(
         savedDelivery: state.savedDelivery,
       }),
       onRehydrateStorage: () => (state) => {
+        if (state?.session?.accessToken) {
+          setAuthCookie(state.session.accessToken);
+        }
         state?.setHasHydrated(true);
       },
     }
