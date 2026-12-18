@@ -40,9 +40,9 @@ export function ProductGrid({
     return (
       <div
         role="alert"
-        className="flex flex-col items-center justify-center rounded-2xl border border-error/40 bg-surface px-6 py-14 text-center"
+        className="flex flex-col items-center justify-center rounded-lg border border-error/40 bg-surface px-6 py-14 text-center"
       >
-        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-error/15 text-error">
+        <div className="flex h-12 w-12 items-center justify-center rounded-md bg-error/15 text-error">
           <FiAlertTriangle className="h-6 w-6" aria-hidden="true" />
         </div>
         <h2 className="mt-4 font-heading text-base font-bold text-text">
@@ -55,7 +55,7 @@ export function ProductGrid({
         <button
           type="button"
           onClick={onRetry}
-          className="mt-5 inline-flex min-h-[40px] items-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-on-primary transition-colors hover:bg-primary-hover"
+          className="mt-5 inline-flex min-h-[40px] items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-semibold text-on-primary transition-colors hover:bg-primary-hover"
         >
           <FiRefreshCw className="h-4 w-4" aria-hidden="true" />
           <span>Retry</span>
@@ -66,8 +66,8 @@ export function ProductGrid({
 
   if (products.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center rounded-2xl border border-border bg-surface px-6 py-14 text-center">
-        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-raised text-muted">
+      <div className="flex flex-col items-center justify-center rounded-lg border border-border bg-surface px-6 py-14 text-center">
+        <div className="flex h-12 w-12 items-center justify-center rounded-md bg-raised text-muted">
           <FiSearch className="h-5 w-5" aria-hidden="true" />
         </div>
         <h2 className="mt-4 font-heading text-base font-bold text-text">
@@ -80,7 +80,7 @@ export function ProductGrid({
           <button
             type="button"
             onClick={onResetFilters}
-            className="mt-5 inline-flex min-h-[40px] items-center rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-on-primary transition-colors hover:bg-primary-hover"
+            className="mt-5 inline-flex min-h-[40px] items-center rounded-md bg-primary px-4 py-2 text-sm font-semibold text-on-primary transition-colors hover:bg-primary-hover"
           >
             Reset filters
           </button>

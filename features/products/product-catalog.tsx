@@ -102,10 +102,10 @@ export function ProductCatalog() {
   return (
     <div className="container mx-auto space-y-5 px-4 py-5 sm:px-6">
       {/* Compact Value Strip (text-only for fast 3G LCP) */}
-      <section className="rounded-2xl border border-border bg-surface p-4 sm:p-5">
+      <section className="rounded-lg border border-border bg-surface p-4 sm:p-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-2.5 py-0.5 text-[11px] font-semibold text-primary">
+            <div className="inline-flex items-center gap-1.5 rounded-md border border-primary/30 bg-primary/10 px-2.5 py-0.5 text-[11px] font-semibold text-primary">
               <FiZap className="h-3 w-3" aria-hidden="true" />
               <span>60-Second Dhaka Express</span>
             </div>
@@ -115,23 +115,23 @@ export function ProductCatalog() {
           </div>
 
           {data?.fromCache && (
-            <span className="self-start rounded-full border border-highlight/40 bg-highlight/10 px-3 py-1 text-xs font-medium text-highlight sm:self-center">
+            <span className="self-start rounded-md border border-highlight/40 bg-highlight/10 px-3 py-1 text-xs font-medium text-highlight sm:self-center">
               Showing cached catalog (offline)
             </span>
           )}
         </div>
 
         <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-muted">
-          <span className="price-bdt inline-flex items-center gap-1.5 rounded-lg border border-border bg-raised px-2.5 py-1 text-text/90">
+          <span className="price-bdt inline-flex items-center gap-1.5 rounded-md border border-border bg-raised px-2.5 py-1 text-text/90">
             <FiShield className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
             Min order {formatBdt(MIN_ORDER_BDT)}
           </span>
-          <span className="price-bdt inline-flex items-center gap-1.5 rounded-lg border border-border bg-raised px-2.5 py-1 text-text/90">
+          <span className="price-bdt inline-flex items-center gap-1.5 rounded-md border border-border bg-raised px-2.5 py-1 text-text/90">
             <FiTruck className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
             {formatBdt(DELIVERY_FEE_BDT)} delivery · Free above{" "}
             {formatBdt(FREE_DELIVERY_ABOVE_BDT)}
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-raised px-2.5 py-1 text-text/90">
+          <span className="inline-flex items-center gap-1.5 rounded-md border border-border bg-raised px-2.5 py-1 text-text/90">
             <FiClock className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
             Slots +2h lead · until 10:00 PM
           </span>

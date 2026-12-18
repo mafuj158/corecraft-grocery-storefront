@@ -24,7 +24,7 @@ export function SiteHeader({
 
   const navLinkClass = (href: string) => {
     const active = pathname === href;
-    return `inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-medium transition-colors sm:px-3 sm:text-sm ${
+    return `inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors sm:px-3 sm:text-sm ${
       active
         ? "bg-raised text-primary border border-primary/40"
         : "text-text/85 hover:bg-raised hover:text-text border border-transparent"
@@ -33,12 +33,12 @@ export function SiteHeader({
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-surface/95 backdrop-blur-md">
-      <div className="container mx-auto flex h-14 items-center justify-between gap-2 px-3 sm:px-6">
+      <div className="container flex h-18 items-center justify-between gap-2 px-3 sm:px-6">
         <Link
           href="/"
-          className="flex min-w-0 items-center gap-2.5 rounded-lg py-1"
+          className="flex min-w-0 items-center gap-2.5 rounded-md py-1"
         >
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary text-on-primary shadow-sm">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-primary text-on-primary shadow-sm">
             <FiShoppingBag className="h-4 w-4" aria-hidden="true" />
           </span>
           <div className="min-w-0">
@@ -68,7 +68,7 @@ export function SiteHeader({
           <Link
             href="/checkout"
             aria-label={`Checkout cart (${cartItemCount} items)`}
-            className={`inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-semibold transition-colors sm:px-3 sm:text-sm ${
+            className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors sm:px-3 sm:text-sm ${
               pathname === "/checkout"
                 ? "bg-primary-hover text-on-primary"
                 : "bg-primary text-on-primary hover:bg-primary-hover"
@@ -76,7 +76,7 @@ export function SiteHeader({
           >
             <FiShoppingCart className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span className="hidden sm:inline">Cart</span>
-            <span className="price-bdt inline-flex min-w-[1.25rem] items-center justify-center rounded-full bg-on-primary/20 px-1.5 py-0.5 text-[11px] font-bold">
+            <span className="price-bdt inline-flex min-w-[1.25rem] items-center justify-center rounded bg-on-primary/20 px-1.5 py-0.5 text-[11px] font-bold">
               {cartItemCount}
             </span>
           </Link>

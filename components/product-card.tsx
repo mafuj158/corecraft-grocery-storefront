@@ -25,10 +25,10 @@ export function ProductCard({
   const isAtMaxStock = quantity >= product.stock;
 
   return (
-    <article className="group flex flex-col justify-between rounded-2xl border border-border bg-surface p-3 transition-colors hover:border-primary/40">
+    <article className="group flex flex-col justify-between rounded-lg border border-border bg-surface p-3 transition-colors hover:border-primary/40">
       <div>
         {/* Fixed aspect container prevents layout shift (CLS) on slow mobile */}
-        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-raised">
+        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-md bg-raised">
           <Image
             src={product.thumbnail}
             alt={product.title}
@@ -45,7 +45,7 @@ export function ProductCard({
           )}
 
           {isLowStock && (
-            <span className="price-bdt absolute left-2 top-2 rounded-full border border-highlight/40 bg-background/85 px-2 py-0.5 text-[10px] font-semibold text-highlight">
+            <span className="price-bdt absolute left-2 top-2 rounded border border-highlight/40 bg-background/85 px-2 py-0.5 text-[10px] font-semibold text-highlight">
               Only {product.stock} left
             </span>
           )}
@@ -74,12 +74,12 @@ export function ProductCard({
         </div>
 
         {quantity > 0 ? (
-          <div className="flex min-h-[40px] items-center justify-between rounded-xl border border-primary/40 bg-raised px-1.5">
+          <div className="flex min-h-[40px] items-center justify-between rounded-md border border-primary/40 bg-raised px-1.5">
             <button
               type="button"
               onClick={() => onDecrement?.(product)}
               aria-label={`Decrease quantity of ${product.title}`}
-              className="flex h-8 w-8 items-center justify-center rounded-lg text-text transition-colors hover:bg-surface hover:text-primary"
+              className="flex h-8 w-8 items-center justify-center rounded text-text transition-colors hover:bg-surface hover:text-primary"
             >
               <FiMinus className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -97,7 +97,7 @@ export function ProductCard({
               onClick={() => onIncrement?.(product)}
               aria-label={`Increase quantity of ${product.title}`}
               title={isAtMaxStock ? `Max stock (${product.stock}) reached` : undefined}
-              className="flex h-8 w-8 items-center justify-center rounded-lg text-text transition-colors hover:bg-surface hover:text-primary disabled:cursor-not-allowed disabled:opacity-40"
+              className="flex h-8 w-8 items-center justify-center rounded text-text transition-colors hover:bg-surface hover:text-primary disabled:cursor-not-allowed disabled:opacity-40"
             >
               <FiPlus className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -107,7 +107,7 @@ export function ProductCard({
             type="button"
             disabled={isOutOfStock}
             onClick={() => onAdd?.(product)}
-            className="flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-xl bg-primary px-3 text-sm font-semibold text-on-primary transition-colors hover:bg-primary-hover disabled:cursor-not-allowed disabled:bg-raised disabled:text-muted"
+            className="flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-md bg-primary px-3 text-sm font-semibold text-on-primary transition-colors hover:bg-primary-hover disabled:cursor-not-allowed disabled:bg-raised disabled:text-muted"
           >
             <FiPlus className="h-4 w-4" aria-hidden="true" />
             <span>{isOutOfStock ? "Out of Stock" : "Add"}</span>

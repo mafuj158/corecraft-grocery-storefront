@@ -48,7 +48,7 @@ export function ProductFilters({
   return (
     <section
       aria-label="Search and filter groceries"
-      className="sticky top-14 z-30 -mx-4 border-b border-border bg-background/95 px-4 py-3 backdrop-blur-md sm:mx-0 sm:rounded-2xl sm:border sm:px-4"
+      className="rounded-lg border border-border bg-surface p-3 sm:p-4"
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         {/* Search Input */}
@@ -66,14 +66,14 @@ export function ProductFilters({
             value={searchValue}
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder="Search milk, eggs, beef, apples..."
-            className="w-full rounded-xl border border-border bg-surface py-2.5 pl-10 pr-9 text-sm text-text placeholder:text-muted transition-colors focus:border-primary focus:outline-none"
+            className="w-full rounded-md border border-border bg-background py-2.5 pl-10 pr-9 text-sm text-text placeholder:text-muted transition-colors focus:border-primary focus:outline-none"
           />
           {searchValue && (
             <button
               type="button"
               onClick={() => onSearchChange("")}
               aria-label="Clear search"
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-lg p-1 text-muted transition-colors hover:bg-raised hover:text-text"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-1 text-muted transition-colors hover:bg-raised hover:text-text"
             >
               <FiX className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -94,7 +94,7 @@ export function ProductFilters({
             id="grocery-sort"
             value={sortBy}
             onChange={(e) => onSortChange(e.target.value as ProductSortOption)}
-            className="rounded-xl border border-border bg-surface px-3 py-2 text-xs font-medium text-text transition-colors focus:border-primary focus:outline-none sm:text-sm"
+            className="rounded-md border border-border bg-background px-3 py-2 text-xs font-medium text-text transition-colors focus:border-primary focus:outline-none sm:text-sm"
           >
             <option value="featured">Sort: Featured</option>
             <option value="price-asc">Price: Low to High</option>
@@ -118,10 +118,10 @@ export function ProductFilters({
               role="tab"
               aria-selected={active}
               onClick={() => onSelectCategory(chip.key)}
-              className={`shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
+              className={`shrink-0 rounded-md border px-3 py-1.5 text-xs font-medium transition-colors ${
                 active
                   ? "border-primary bg-primary text-on-primary font-semibold"
-                  : "border-border bg-surface text-text/85 hover:border-primary/50 hover:bg-raised"
+                  : "border-border bg-background text-text/85 hover:border-primary/50 hover:bg-raised"
               }`}
             >
               {chip.label}
