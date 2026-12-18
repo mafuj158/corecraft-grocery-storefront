@@ -38,7 +38,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${plusJakartaSans.variable} ${inter.variable} ${notoSansBengali.variable} dark h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-background text-text font-sans">
+      <body
+        suppressHydrationWarning
+        className="min-h-full flex flex-col bg-background text-text font-sans"
+      >
         <QueryProvider>
           <SiteHeader />
           <main className="flex-1">{children}</main>
