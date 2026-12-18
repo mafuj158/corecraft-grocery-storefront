@@ -10,17 +10,18 @@ import {
   FiUser,
 } from "react-icons/fi";
 import { OfflineBanner } from "@/components/offline-banner";
+import { useAuthStore } from "@/features/auth/auth-store";
 import { selectTotalItemCount, useCartStore } from "@/features/cart/cart-store";
 
-interface SiteHeaderProps {
-  userName?: string | null;
-}
-
-export function SiteHeader({ userName = null }: SiteHeaderProps) {
+export function SiteHeader() {
   const pathname = usePathname();
   const items = useCartStore((state) => state.items);
-  const hasHydrated = useCartStore((state) => state.hasHydrated);
-  const cartItemCount = hasHydrated ? selectTotalItemCount(items) : 0;
+  const cartHydrated = useCartStore((state) => state.hasHydrated);
+  const session = useAuthStore((state) => state.session);
+  const authHydrated = useAuthStore((state) => state.hasHydrated);
+
+  const cartItemCount = cartHydrated ? selectTotalItemCount(items) : 0;
+  const userName = authHydrated && session ? session.user.firstName : null;
 
   const navLinkClass = (href: string) => {
     const active = pathname === href;
