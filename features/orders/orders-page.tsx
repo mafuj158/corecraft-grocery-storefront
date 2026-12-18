@@ -2,7 +2,6 @@
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
 import { FiRefreshCw } from "react-icons/fi";
 import { useAuthStore } from "@/features/auth/auth-store";
@@ -13,39 +12,8 @@ import {
   OrdersLoadingState,
   OrdersSignInState,
 } from "@/features/orders/orders-page-states";
-import { OrderRecord } from "@/lib/types";
-
-interface OrdersResponse {
-  orders: OrderRecord[];
-}
-
-async function fetchOrders(token: string): Promise<OrderRecord[]> {
-  const { data } = await axios.get<OrdersResponse>("/api/orders", {
-    timeout: 8000,
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
-  });
-  return data.orders;
-}
-
-function getOrdersErrorMessage(error: unknown): string {
-  if (axios.isAxiosError(error)) {
-    const message = (error.response?.data as { message?: string } | undefined)
-      ?.message;
-    if (message) return message;
-    if (error.code === "ECONNABORTED") {
-      return "The request timed out. Check your connection and retry.";
-    }
-    if (!error.response) {
-      return "Could not reach your orders. Check your connection and retry.";
-    }
-  }
-
-  return error instanceof Error
-    ? error.message
-    : "Could not load your orders. Please retry.";
-}
+import { getOrdersErrorMessage } from "@/features/orders/orders-error";
+import { useOrdersQuery } from "@/features/orders/use-orders-query";
 
 export function OrdersPage() {
   const router = useRouter();
@@ -53,19 +21,7 @@ export function OrdersPage() {
   const hasAuthHydrated = useAuthStore((state) => state.hasHydrated);
   const logout = useAuthStore((state) => state.logout);
 
-  const ordersQuery = useQuery({
-    queryKey: ["orders", session?.user.id],
-    queryFn: () => {
-      if (!session?.accessToken) {
-        throw new Error("Sign in to load your orders.");
-      }
-      return fetchOrders(session.accessToken);
-    },
-    enabled: hasAuthHydrated && Boolean(session?.accessToken),
-    staleTime: 60_000,
-    networkMode: "always",
-    retry: 0,
-  });
+  const ordersQuery = useOrdersQuery();
 
   const sessionExpired =
     ordersQuery.isError &&

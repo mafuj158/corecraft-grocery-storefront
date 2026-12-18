@@ -1,7 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
-import Link from "next/link";
+import { FormEvent, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useMutation } from "@tanstack/react-query";
 import axios from "axios";
@@ -9,7 +8,6 @@ import {
   FiAlertCircle,
   FiArrowRight,
   FiLock,
-  FiLogOut,
   FiRefreshCw,
   FiUser,
   FiZap,
@@ -47,7 +45,6 @@ export function LoginForm() {
   const session = useAuthStore((state) => state.session);
   const hasHydrated = useAuthStore((state) => state.hasHydrated);
   const setSession = useAuthStore((state) => state.setSession);
-  const logout = useAuthStore((state) => state.logout);
 
   const [username, setUsername] = useState("emilys");
   const [password, setPassword] = useState("emilyspass");
@@ -62,6 +59,12 @@ export function LoginForm() {
     },
   });
 
+  useEffect(() => {
+    if (hasHydrated && session && !loginMutation.isSuccess) {
+      router.replace("/profile");
+    }
+  }, [hasHydrated, session, loginMutation.isSuccess, router]);
+
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     loginMutation.mutate({ user: username, pass: password });
@@ -73,48 +76,17 @@ export function LoginForm() {
     loginMutation.mutate({ user: "emilys", pass: "emilyspass" });
   }
 
-  if (hasHydrated && session) {
+  if (!hasHydrated || session) {
     return (
-      <div className="mx-auto max-w-md rounded-lg border border-border bg-surface p-6">
-        <div className="flex items-center gap-3 border-b border-border pb-4">
-          <div className="flex h-11 w-11 items-center justify-center rounded-md bg-primary/15 text-primary">
-            <FiUser className="h-5 w-5" aria-hidden="true" />
-          </div>
-          <div>
-            <h1 className="font-heading text-lg font-bold text-text">
-              Signed in as {session.user.firstName} {session.user.lastName}
-            </h1>
-            <p className="text-xs text-muted">
-              @{session.user.username} · {session.user.email}
-            </p>
-          </div>
-        </div>
-
-        <div className="mt-5 flex flex-col gap-2.5">
-          <Link
-            href={redirectPath}
-            className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-md bg-primary px-4 text-sm font-semibold text-on-primary transition-colors hover:bg-primary-hover"
-          >
-            <span>Continue to Checkout</span>
-            <FiArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-
-          <Link
-            href="/orders"
-            className="inline-flex min-h-[40px] items-center justify-center rounded-md border border-border bg-background px-4 text-sm font-medium text-text transition-colors hover:border-primary/50 hover:bg-raised"
-          >
-            View My Orders
-          </Link>
-
-          <button
-            type="button"
-            onClick={logout}
-            className="mt-1 inline-flex min-h-[40px] items-center justify-center gap-2 rounded-md border border-error/40 bg-error/10 px-4 text-sm font-medium text-error transition-colors hover:bg-error/20"
-          >
-            <FiLogOut className="h-4 w-4" aria-hidden="true" />
-            <span>Sign out</span>
-          </button>
-        </div>
+      <div
+        role="status"
+        className="mx-auto max-w-md rounded-lg border border-border bg-surface p-6"
+      >
+        <div className="h-6 w-40 animate-pulse rounded bg-raised" />
+        <p className="mt-3 text-sm text-muted">
+          {session ? "Opening your profile..." : "Loading your account..."}
+        </p>
+        <div className="mt-5 h-10 w-full animate-pulse rounded-md bg-raised" />
       </div>
     );
   }

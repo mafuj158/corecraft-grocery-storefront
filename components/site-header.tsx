@@ -21,7 +21,9 @@ export function SiteHeader() {
   const authHydrated = useAuthStore((state) => state.hasHydrated);
 
   const cartItemCount = cartHydrated ? selectTotalItemCount(items) : 0;
+  const isSignedIn = authHydrated && Boolean(session);
   const userName = authHydrated && session ? session.user.firstName : null;
+  const accountHref = isSignedIn ? "/profile" : "/login";
 
   const navLinkClass = (href: string) => {
     const active = pathname === href;
@@ -59,7 +61,7 @@ export function SiteHeader() {
             <span className="hidden xs:inline sm:inline">Orders</span>
           </Link>
 
-          <Link href="/login" className={navLinkClass("/login")}>
+          <Link href={accountHref} className={navLinkClass(accountHref)}>
             <FiUser className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span className="max-w-[72px] truncate sm:max-w-[110px]">
               {userName || "Login"}

@@ -18,7 +18,7 @@ Coupons: `WELCOME10`, `FLAT100`, `FREESHIP`
 ## Features
 
 - Grocery search, cart and checkout
-- Dhaka delivery slots, coupons and order history
+- Dhaka delivery slots, coupons, profile and order history
 - BDT prices, stock checks and order validation
 - Cached products and saved cart for slow or offline use
 
@@ -51,3 +51,4 @@ Coupons: `WELCOME10`, `FLAT100`, `FREESHIP`
 - Simplify and organize components for easier reading and reuse.
 - Add tests for checkout, coupons, stock, delivery slots and network failures.
 - Integrate a Bangladesh payment gateway such as SSLCOMMERZ or bKash.
+- Improve SEO.
