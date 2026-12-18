@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Noto_Sans_Bengali, Plus_Jakarta_Sans } from "next/font/google";
+import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
 import { QueryProvider } from "@/providers/query-provider";
 import "./globals.css";
 
@@ -37,7 +39,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${plusJakartaSans.variable} ${inter.variable} ${notoSansBengali.variable} dark h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-text font-sans">
-        <QueryProvider>{children}</QueryProvider>
+        <QueryProvider>
+          <SiteHeader />
+          <main className="flex-1">{children}</main>
+          <SiteFooter />
+        </QueryProvider>
       </body>
     </html>
   );

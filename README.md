@@ -76,8 +76,3 @@ All core constants live in [lib/rules.ts](lib/rules.ts), and all pricing math ru
 
 ### What I Would Improve With More Time
 
-1. **Real Database & Atomic Transactions:** Replace `data/db.json` with PostgreSQL/Prisma using row-level locks (`SELECT ... FOR UPDATE`) or Redis atomic counters for slot capacity reservations.
-2. **Real Auth & HttpOnly Cookies:** Replace client-stored DummyJSON tokens with HttpOnly session cookies, refresh token rotation, and phone OTP login (standard in Dhaka e-commerce).
-3. **Real Payment Gateway Integration:** Add SSLCommerz / bKash tokenized checkout callbacks with webhook signature verification instead of simulated payment selection.
-4. **Service Worker / PWA Offline Queue:** Cache product thumbnails and shell assets via Workbox so repeat customers on 2G/offline connections can browse reliably.
-5. **Automated Test Suite:** Add Vitest unit tests for `lib/pricing.ts` and `lib/slots.ts` plus Playwright mobile-viewport E2E tests covering slow-3G throttling.
