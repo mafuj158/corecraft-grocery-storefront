@@ -1,6 +1,7 @@
 "use client";
 
-import { FiSearch, FiX } from "react-icons/fi";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { FiChevronLeft, FiChevronRight, FiSearch, FiX } from "react-icons/fi";
 
 export type GroceryCategoryKey =
   | "all"
@@ -45,6 +46,49 @@ export function ProductFilters({
   resultCount,
   isFetching = false,
 }: ProductFiltersProps) {
+  const chipsContainerRef = useRef<HTMLDivElement | null>(null);
+  const [scrollState, setScrollState] = useState({
+    canLeft: false,
+    canRight: false,
+  });
+
+  const syncScrollButtons = useCallback(() => {
+    const el = chipsContainerRef.current;
+    if (!el) return;
+    const canLeft = el.scrollLeft > 2;
+    const canRight = el.scrollLeft + el.clientWidth < el.scrollWidth - 2;
+    setScrollState((prev) =>
+      prev.canLeft === canLeft && prev.canRight === canRight
+        ? prev
+        : { canLeft, canRight }
+    );
+  }, []);
+
+  useEffect(() => {
+    const el = chipsContainerRef.current;
+    if (!el) return;
+
+    const frame = requestAnimationFrame(syncScrollButtons);
+    const observer = new ResizeObserver(syncScrollButtons);
+    observer.observe(el);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+    };
+  }, [syncScrollButtons]);
+
+  function scrollChips(direction: "left" | "right") {
+    const el = chipsContainerRef.current;
+    if (!el) return;
+    el.scrollBy({
+      left: direction === "left" ? -180 : 180,
+      behavior: "smooth",
+    });
+  }
+
+  const showScrollArrows = scrollState.canLeft || scrollState.canRight;
+
   return (
     <section
       aria-label="Search and filter groceries"
@@ -103,31 +147,59 @@ export function ProductFilters({
         </div>
       </div>
 
-      {/* Horizontal Scrollable Category Chips */}
-      <div
-        role="tablist"
-        aria-label="Grocery sub-categories"
-        className="mt-3 flex items-center gap-2 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      >
-        {GROCERY_CHIPS.map((chip) => {
-          const active = selectedCategory === chip.key;
-          return (
-            <button
-              key={chip.key}
-              type="button"
-              role="tab"
-              aria-selected={active}
-              onClick={() => onSelectCategory(chip.key)}
-              className={`shrink-0 rounded-md border px-3 py-1.5 text-xs font-medium transition-colors ${
-                active
-                  ? "border-primary bg-primary text-on-primary font-semibold"
-                  : "border-border bg-background text-text/85 hover:border-primary/50 hover:bg-raised"
-              }`}
-            >
-              {chip.label}
-            </button>
-          );
-        })}
+      {/* Horizontal Scrollable Category Chips with Left/Right Controls */}
+      <div className="mt-3 flex items-center gap-1.5">
+        {showScrollArrows && (
+          <button
+            type="button"
+            onClick={() => scrollChips("left")}
+            disabled={!scrollState.canLeft}
+            aria-label="Scroll categories left"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-border bg-background text-text transition-colors hover:border-primary hover:text-primary disabled:cursor-not-allowed disabled:opacity-35"
+          >
+            <FiChevronLeft className="h-4 w-4" aria-hidden="true" />
+          </button>
+        )}
+
+        <div
+          ref={chipsContainerRef}
+          onScroll={syncScrollButtons}
+          role="tablist"
+          aria-label="Grocery sub-categories"
+          className="flex flex-1 items-center gap-2 overflow-x-auto py-0.5 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          {GROCERY_CHIPS.map((chip) => {
+            const active = selectedCategory === chip.key;
+            return (
+              <button
+                key={chip.key}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => onSelectCategory(chip.key)}
+                className={`shrink-0 rounded-md border px-3 py-1.5 text-xs font-medium transition-colors ${
+                  active
+                    ? "border-primary bg-primary text-on-primary font-semibold"
+                    : "border-border bg-background text-text/85 hover:border-primary/50 hover:bg-raised"
+                }`}
+              >
+                {chip.label}
+              </button>
+            );
+          })}
+        </div>
+
+        {showScrollArrows && (
+          <button
+            type="button"
+            onClick={() => scrollChips("right")}
+            disabled={!scrollState.canRight}
+            aria-label="Scroll categories right"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-border bg-background text-text transition-colors hover:border-primary hover:text-primary disabled:cursor-not-allowed disabled:opacity-35"
+          >
+            <FiChevronRight className="h-4 w-4" aria-hidden="true" />
+          </button>
+        )}
       </div>
     </section>
   );
