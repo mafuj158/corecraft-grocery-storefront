@@ -1,8 +1,5 @@
+import { ProductCatalog } from "@/features/products/product-catalog";
 
-export default function Home() {
-  return (
-    <div>
-
-    </div>
-  );
+export default function HomePage() {
+  return <ProductCatalog />;
 }
